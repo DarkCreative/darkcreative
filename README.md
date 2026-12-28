@@ -47,4 +47,4 @@ Contributions, bug reports, feature requests, and technical feedback are welcome
 ## 🌐 Connect
 
 - Website: [darkcreative.xyz](https://darkcreative.xyz)
-- GitHub: [@DarkCreative1](https://github.com/DarkCreative1)
+- GitHub: [@DarkCreative1](https://github.com/DarkCreative)
