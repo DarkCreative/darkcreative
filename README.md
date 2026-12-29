@@ -39,6 +39,8 @@ React · Node.js · Fastify · Electron · ASP.NET Core · Jetpack Compose · Gi
 ## 🤝 Contributing
 
 Contributions, bug reports, feature requests, and technical feedback are welcome across my open-source projects.
+<a href="https://neomjs.com/badges/darkcreative-140174434/"><img src="https://neomjs.com/badges/darkcreative-140174434/plate.svg" alt="Neo.mjs contributor"></a>
+
 
 ## 📊 GitHub Activity
 
