@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
@@ -23,24 +25,47 @@ jobs:
           path: profile/stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish only valid changes
+        shell: bash
         run: |
+          set -euo pipefail
           python3 - <<'PY'
-          from pathlib import Path
           import xml.etree.ElementTree as ET
           svg = ET.parse('profile/stats.svg').getroot()
           labels = ' '.join(svg.itertext()).lower()
           if not svg.tag.endswith('svg') or not all(x in labels for x in ('stars', 'commits', 'prs', 'issues')):
               raise SystemExit('Invalid stats card')
-          readme = Path('README.md')
-          old = '![GitHub Stats](https://github-stats-extended.vercel.app/api?username=DarkCreative&theme=github_dark&include_all_commits=true)'
-          new = '![GitHub Stats](./profile/stats.svg)'
-          text = readme.read_text()
-          if old in text:
-              readme.write_text(text.replace(old, new))
           PY
-          git add README.md profile/stats.svg
-          if git diff --cached --quiet; then exit 0; fi
+
+          # Preserve the generated card while refreshing the checkout.
+          card=$(mktemp)
+          trap 'rm -f "$card"' EXIT
+          cp profile/stats.svg "$card"
+          if git ls-files --error-unmatch profile/stats.svg >/dev/null 2>&1; then
+            git restore -- profile/stats.svg
+          else
+            rm profile/stats.svg
+          fi
+
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh GitHub activity card'
-          git push
+
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin refs/heads/main
+            git checkout --detach FETCH_HEAD
+            mkdir -p profile
+            cp "$card" profile/stats.svg
+            git add -- profile/stats.svg
+            if git diff --cached --quiet; then
+              echo "Stats already up to date."
+              exit 0
+            fi
+            git commit -m 'Refresh GitHub activity card'
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            echo "Push failed (attempt $attempt/3)."
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
+          done
+          exit 1
