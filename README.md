@@ -9,10 +9,10 @@ I build open-source developer tools, high-performance libraries, and modern cros
 
 | Project | Description | Stack |
 |---|---|---|
-| [ytdlm-rust](https://github.com/DarkCreative1/ytdlm-rust) | Asynchronous media toolkit with native CLI, HTTP gateway and multi-language SDKs. | Rust |
-| [Wavebox](https://github.com/DarkCreative1/muzikdinlemev1) | Full-stack music discovery and playback platform. | React, Node.js, Rust |
-| [SpotifyWidget](https://github.com/DarkCreative1/SpotifyWidget) | Customizable desktop media overlay for Windows. | Electron, JavaScript |
-| [zkm-deobfuscator](https://github.com/DarkCreative1/zkm-deobfuscator) | Static deobfuscator for Zelix KlassMaster protected Java archives, with verification corpus. | Java, ASM |
+| [ytdlm-rust](https://github.com/DarkCreative/ytdlm-rust) | Asynchronous media toolkit with native CLI, HTTP gateway and multi-language SDKs. | Rust |
+| [Wavebox](https://github.com/DarkCreative/muzikdinlemev1) | Full-stack music discovery and playback platform. | React, Node.js, Rust |
+| [SpotifyWidget](https://github.com/DarkCreative/SpotifyWidget) | Customizable desktop media overlay for Windows. | Electron, JavaScript |
+| [zkm-deobfuscator](https://github.com/DarkCreative/zkm-deobfuscator) | Static deobfuscator for Zelix KlassMaster protected Java archives, with verification corpus. | Java, ASM |
 
 ## 🛠️ Technical Skills
 
@@ -49,4 +49,4 @@ Contributions, bug reports, feature requests, and technical feedback are welcome
 ## 🌐 Connect
 
 - Website: [darkcreative.xyz](https://darkcreative.xyz)
-- GitHub: [@DarkCreative1](https://github.com/DarkCreative)
+- GitHub: [@DarkCreative](https://github.com/DarkCreative)
