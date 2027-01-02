@@ -9,10 +9,10 @@ I build open-source developer tools, high-performance libraries, and modern cros
 
 | Project | Description | Stack |
 |---|---|---|
+| [zkm-deobfuscator](https://github.com/DarkCreative/zkm-deobfuscator) ![Stars](https://img.shields.io/github/stars/DarkCreative/zkm-deobfuscator?style=flat-square) | Static deobfuscator for Zelix KlassMaster protected Java archives, with verification corpus. | Java, ASM |
 | [ytdlm-rust](https://github.com/DarkCreative/ytdlm-rust) | Asynchronous media toolkit with native CLI, HTTP gateway and multi-language SDKs. | Rust |
 | [Wavebox](https://github.com/DarkCreative/muzikdinlemev1) | Full-stack music discovery and playback platform. | React, Node.js, Rust |
 | [SpotifyWidget](https://github.com/DarkCreative/SpotifyWidget) | Customizable desktop media overlay for Windows. | Electron, JavaScript |
-| [zkm-deobfuscator](https://github.com/DarkCreative/zkm-deobfuscator) | Static deobfuscator for Zelix KlassMaster protected Java archives, with verification corpus. | Java, ASM |
 
 ## 🛠️ Technical Skills
 
